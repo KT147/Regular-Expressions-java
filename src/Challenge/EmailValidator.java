@@ -6,29 +6,30 @@ import java.util.regex.Pattern;
 public class EmailValidator {
 
 	public static void main(String[] args) {
-		String validEmails = """
-			john.boy@valid.com
-			john.boy@invalid
-			jane.doe-smith@valid.co.uk
-			jane_Doe1976@valid.co.uk
-			bob-1964@valid.net
-			""";
+		String emails = """
+				john.boy@valid.com
+				jane.doe-smith@valid.co.uk
+				jane_Doe1976@valid.co.uk
+				bob-1964@valid.net
+				elaine@valid-test.com.au
+				david@valid.io
+				
+				john.boy@invalid
+				bob!@invalid.com
+				elaineinvalid1983@.com
+				david@invalid..com
+				""";
 
-
-		String invalidEmails = """
-			bob!@invalid.com
-			elaine@valid-test.com.au
-			elaineinvalid1983@.com
-			david@valid.io
-			david@invalid..com
-			""";
 
 		Pattern emailPattern =
-				Pattern.compile("([a-z_0-9]+)",
+				Pattern.compile("^[a-z0-9._%+-]+@[a-z0-9-]+(\\.[a-z0-9-]+)+$",
 						Pattern.CASE_INSENSITIVE);
 
-		Matcher m = emailPattern.matcher(validEmails);
-		m.results()
-				.forEach(mr -> System.out.println(mr.group()));
+		for (String email : emails.split("\\R")) {
+			email = email.trim();
+			if (emailPattern.matcher(email).matches()) {
+				System.out.println(email);
+			}
+		}
 	}
 }
